@@ -1,0 +1,1 @@
+TenantRAG is a multi-tenant document intelligence platform. It uses retrieval augmented generation to answer questions using organisational documents. Each organisation must have isolated access to its documents.
