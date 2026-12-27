@@ -19,10 +19,16 @@ function getRequiredEnv(key:string):string {
 }
 
 const port = process.env.PORT
+const jwtsecret= getRequiredEnv("JWT_SECRET")
+
+if (Buffer.byteLength(jwtsecret, "utf8") < 32) {
+    throw new Error("JWT_SECRET must be at least 32 bytes");
+}
 
 export const env = {
         NODE_ENV : process.env.NODE_ENV ?? "developmetn",
         PORT:port || 8000,
-        DATABASE_URL:getRequiredEnv("DATABASE_URL")
+        DATABASE_URL:getRequiredEnv("DATABASE_URL"),
+        JWT_SECRET:jwtsecret
         
     }

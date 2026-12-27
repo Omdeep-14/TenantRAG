@@ -2,12 +2,17 @@ import express from "express"
 import { Request,Response } from "express"
 import { errorHandler } from "./common/errors/error-handler"
 import { notFound } from "./common/middleware/not-found"
+import authRoutes from "./modules/auth/auth.routes";
+import cookieParser from "cookie-parser"
 
 
 const app = express()
 
 
 app.use(express.json())
+app.use(cookieParser())
+
+app.use("/api/v1/auth", authRoutes);
 
 
 
